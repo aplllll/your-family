@@ -2145,6 +2145,7 @@
         let activeFamilyCode = null;
         let activeFamilyName = 'Belum Dipilih';
         let activeCategoryId = 'Semua';
+        let activeRealtimeChannel = null;
 
         const openReplyBoxes = new Set();
         const PRESET_ROLES = ["Diriku Sendiri", "Ayah", "Ibu", "Anak", "Kakek", "Nenek", "Tante", "Bibi"];
@@ -2194,6 +2195,74 @@
                 return false;
             }
             return true;
+        }
+
+        function cleanupRealtimeChannel() {
+            if (supabaseClient && activeRealtimeChannel) {
+                supabaseClient.removeChannel(activeRealtimeChannel);
+                activeRealtimeChannel = null;
+            }
+        }
+
+        function subscribeFamilyRealtime(familyId) {
+            cleanupRealtimeChannel();
+            if (!supabaseClient || !familyId) return;
+
+            activeRealtimeChannel = supabaseClient
+                .channel(`family-space-${familyId}`)
+                .on(
+                    'postgres_changes',
+                    {
+                        event: '*',
+                        schema: 'public',
+                        table: 'family_documents',
+                        filter: `family_id=eq.${familyId}`
+                    },
+                    payload => {
+                        const row = payload.new;
+                        if (!row || !row.collection) return;
+                        if (row.updated_by && currentUser && String(row.updated_by) === String(currentUser.id)) {
+                            return;
+                        }
+                        if (row.collection === 'categories') {
+                            const updated = objectArray(row.payload);
+                            categoriesList = updated.length > 0 ? updated : [...defaultCategories];
+                            renderCategoryControls();
+                            renderEditMemberOptions();
+                            renderFamily();
+                        } else if (row.collection === 'gallery') {
+                            galleryData = objectArray(row.payload);
+                            renderGallery();
+                        } else if (row.collection === 'family') {
+                            familyData = objectArray(row.payload);
+                            renderEditMemberOptions();
+                            renderFamily();
+                            renderSchedules();
+                        } else if (row.collection === 'schedule') {
+                            scheduleData = objectArray(row.payload);
+                            renderSchedules();
+                        }
+                    }
+                )
+                .on(
+                    'postgres_changes',
+                    {
+                        event: '*',
+                        schema: 'public',
+                        table: 'family_member_profiles',
+                        filter: `family_id=eq.${familyId}`
+                    },
+                    async () => {
+                        if (!activeFamilyCode) return;
+                        try {
+                            await loadSpaceData(activeFamilyCode);
+                            refreshAllSpaceViews();
+                        } catch (err) {
+                            console.error('Gagal menyinkronkan profil anggota keluarga secara realtime:', err);
+                        }
+                    }
+                )
+                .subscribe();
         }
 
         async function loadSpaceData(spaceCode = null) {
@@ -2277,6 +2346,8 @@
                     });
                 }
             });
+
+            subscribeFamilyRealtime(activeFamilyId);
         }
 
         async function loadAuthenticatedUser(authUser) {
@@ -3797,6 +3868,7 @@
         }
 
         async function handleLogout() {
+            cleanupRealtimeChannel();
             if (supabaseClient) {
                 const { error } = await supabaseClient.auth.signOut();
                 if (error) {
