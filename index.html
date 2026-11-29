@@ -1736,6 +1736,20 @@
                     </div>
                 </div>
 
+                <!-- Dropdown Notifikasi -->
+                <div class="notif-dropdown" id="notifDropdown" style="position:relative; display:inline-block; z-index:700;">
+                    <button type="button" class="theme-toggle-btn" id="notifToggleBtn" onclick="toggleNotifMenu(event)">
+                        Notif <span id="notifBadge" style="background:var(--accent); color:#000; border-radius:999px; padding:0.05rem 0.45rem; font-size:0.72rem; font-weight:700;">0</span>
+                    </button>
+                    <div class="theme-menu" id="notifMenu" onclick="event.stopPropagation()" style="min-width:290px; max-height:360px; overflow-y:auto;">
+                        <div style="padding:0.65rem 0.9rem; border-bottom:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center;">
+                            <strong style="font-size:0.82rem; color:var(--accent);">Notifikasi Keluarga</strong>
+                            <button type="button" onclick="markAllNotificationsRead()" style="background:none; border:none; color:var(--text-secondary); font-size:0.72rem; cursor:pointer;">Tandai dibaca</button>
+                        </div>
+                        <div id="notifListBody" style="padding:0.4rem;"></div>
+                    </div>
+                </div>
+
                 <div id="authSection">
                     <button type="button" class="btn-auth-action" onclick="openAuthModal('signup')">Login / Sign Up</button>
                 </div>
@@ -2196,6 +2210,220 @@
             return true;
         }
 
+        let notificationsData = [];
+        let notifChannel = null;
+
+        function createNotificationId() {
+            if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+                return window.crypto.randomUUID();
+            }
+            return `notif_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        }
+
+        async function pushFamilyNotification({ type, title, message, targetPage = 'beranda', targetUserId = null }) {
+            if (!supabaseClient || !currentUser || !activeFamilyId) return;
+
+            const record = {
+                id: createNotificationId(),
+                family_id: activeFamilyId,
+                actor_id: currentUser.id,
+                actor_name: currentUser.name,
+                target_user_id: targetUserId,
+                notif_type: type,
+                title,
+                message,
+                target_page: targetPage,
+                read_by: [currentUser.id]
+            };
+
+            try {
+                const { error } = await supabaseClient
+                    .from('family_notifications')
+                    .insert(record);
+                if (error) throw error;
+            } catch (err) {
+                console.error('Gagal mengirim notifikasi:', err);
+            }
+        }
+
+        async function loadFamilyNotifications() {
+            if (!supabaseClient || !currentUser || !activeFamilyId) {
+                notificationsData = [];
+                renderNotificationBell();
+                return;
+            }
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('family_notifications')
+                    .select('*')
+                    .eq('family_id', activeFamilyId)
+                    .order('created_at', { ascending: false })
+                    .limit(40);
+
+                if (error) throw error;
+                notificationsData = Array.isArray(data) ? data : [];
+            } catch (err) {
+                console.error('Gagal memuat notifikasi:', err);
+                notificationsData = [];
+            }
+            renderNotificationBell();
+        }
+
+        function subscribeFamilyNotifications() {
+            if (!supabaseClient || !activeFamilyId) return;
+            if (notifChannel) {
+                supabaseClient.removeChannel(notifChannel);
+                notifChannel = null;
+            }
+
+            notifChannel = supabaseClient
+                .channel(`yf-notifs-${activeFamilyId}`)
+                .on(
+                    'postgres_changes',
+                    {
+                        event: 'INSERT',
+                        schema: 'public',
+                        table: 'family_notifications',
+                        filter: `family_id=eq.${activeFamilyId}`
+                    },
+                    payload => {
+                        const incoming = payload.new;
+                        if (!incoming) return;
+                        if (!notificationsData.some(n => String(n.id) === String(incoming.id))) {
+                            notificationsData.unshift(incoming);
+                            notificationsData = notificationsData.slice(0, 40);
+                        }
+                        renderNotificationBell();
+
+                        if (currentUser && incoming.actor_id !== currentUser.id) {
+                            showBrowserNotification(incoming.title, incoming.message);
+                        }
+                    }
+                )
+                .subscribe();
+        }
+
+        function showBrowserNotification(title, body) {
+            if (!('Notification' in window)) return;
+            if (Notification.permission === 'granted') {
+                new Notification(title, { body });
+            }
+        }
+
+        async function requestNotificationPermissionIfNeeded() {
+            if ('Notification' in window && Notification.permission === 'default') {
+                try {
+                    await Notification.requestPermission();
+                } catch (_) {}
+            }
+        }
+
+        function renderNotificationBell() {
+            const badge = document.getElementById('notifBadge');
+            const listBody = document.getElementById('notifListBody');
+            if (!badge || !listBody) return;
+
+            const unreadCount = currentUser
+                ? notificationsData.filter(n => !Array.isArray(n.read_by) || !n.read_by.includes(currentUser.id)).length
+                : 0;
+
+            badge.textContent = String(unreadCount);
+
+            if (!currentUser) {
+                listBody.innerHTML = `<div style="padding:0.75rem; font-size:0.78rem; color:var(--text-secondary);">Login untuk melihat notifikasi keluarga.</div>`;
+                return;
+            }
+
+            if (notificationsData.length === 0) {
+                listBody.innerHTML = `<div style="padding:0.75rem; font-size:0.78rem; color:var(--text-secondary);">Belum ada notifikasi.</div>`;
+                return;
+            }
+
+            listBody.innerHTML = notificationsData.map(n => {
+                const isUnread = !Array.isArray(n.read_by) || !n.read_by.includes(currentUser.id);
+                return `
+                    <button type="button" onclick="openNotificationItem(${inlineJsString(n.id)})"
+                        style="width:100%; text-align:left; background:${isUnread ? 'rgba(255,255,255,0.06)' : 'transparent'}; border:none; border-radius:8px; padding:0.6rem 0.7rem; margin-bottom:0.25rem; cursor:pointer; color:var(--text-primary); display:block;">
+                        <div style="font-size:0.78rem; font-weight:700; color:var(--accent);">${escapeHtml(n.title)}</div>
+                        <div style="font-size:0.75rem; color:var(--text-primary); margin-top:0.15rem; line-height:1.4;">${escapeHtml(n.message)}</div>
+                        <div style="font-size:0.66rem; color:var(--text-secondary); margin-top:0.2rem;">${escapeHtml(formatDateTimeIndo(n.created_at))}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function positionNotifMenuForMobile() {
+            const menu = document.getElementById('notifMenu');
+            const btn = document.getElementById('notifToggleBtn');
+            if (!menu || !menu.classList.contains('show') || !btn) return;
+
+            if (window.innerWidth <= 768) {
+                const rect = btn.getBoundingClientRect();
+                menu.style.position = 'fixed';
+                menu.style.top = `${Math.round(rect.bottom + 8)}px`;
+                menu.style.left = '0.85rem';
+                menu.style.right = '0.85rem';
+                menu.style.width = 'auto';
+            } else {
+                menu.style.position = '';
+                menu.style.top = '';
+                menu.style.left = '';
+                menu.style.right = '';
+                menu.style.width = '';
+            }
+        }
+
+        function toggleNotifMenu(e) {
+            e.stopPropagation();
+            const menu = document.getElementById('notifMenu');
+            const themeMenu = document.getElementById('themeMenu');
+            if (themeMenu) themeMenu.classList.remove('show');
+            if (!menu) return;
+            menu.classList.toggle('show');
+            if (menu.classList.contains('show')) {
+                positionNotifMenuForMobile();
+                requestNotificationPermissionIfNeeded();
+            }
+        }
+
+        async function openNotificationItem(notifId) {
+            const item = notificationsData.find(n => String(n.id) === String(notifId));
+            if (!item) return;
+
+            if (currentUser) {
+                const currentRead = Array.isArray(item.read_by) ? item.read_by : [];
+                if (!currentRead.includes(currentUser.id)) {
+                    const nextRead = [...currentRead, currentUser.id];
+                    item.read_by = nextRead;
+                    renderNotificationBell();
+                    await supabaseClient
+                        .from('family_notifications')
+                        .update({ read_by: nextRead })
+                        .eq('id', item.id);
+                }
+            }
+
+            document.getElementById('notifMenu')?.classList.remove('show');
+            if (item.target_page) {
+                switchPage(item.target_page, null);
+            }
+        }
+
+        async function markAllNotificationsRead() {
+            if (!currentUser || !activeFamilyId) return;
+            const unreadItems = notificationsData.filter(n => !Array.isArray(n.read_by) || !n.read_by.includes(currentUser.id));
+            for (const item of unreadItems) {
+                const nextRead = [...(Array.isArray(item.read_by) ? item.read_by : []), currentUser.id];
+                item.read_by = nextRead;
+                await supabaseClient
+                    .from('family_notifications')
+                    .update({ read_by: nextRead })
+                    .eq('id', item.id);
+            }
+            renderNotificationBell();
+        }
+
         async function loadSpaceData(spaceCode = null) {
             if (!supabaseClient || !currentUser) {
                 throw new Error('An authenticated user is required to load family data.');
@@ -2277,6 +2505,9 @@
                     });
                 }
             });
+
+            await loadFamilyNotifications();
+            subscribeFamilyNotifications();
         }
 
         async function loadAuthenticatedUser(authUser) {
@@ -2391,6 +2622,13 @@
                 currentUser.familyCode = activeFamilyCode;
                 currentUser.familyName = activeFamilyName;
                 ensureUserInFamily(currentUser);
+                await pushFamilyNotification({
+                    type: 'member_joined',
+                    title: 'Anggota Baru Bergabung',
+                    message: `${currentUser.name} (${currentUser.role}) bergabung ke ${activeFamilyName}.`,
+                    targetPage: 'profil'
+                });
+                await loadFamilyNotifications();
                 refreshAllSpaceViews();
                 alert(`Berhasil bergabung ke ruang keluarga: ${activeFamilyName}`);
             } catch (error) {
@@ -2675,7 +2913,14 @@
                 familyCode: activeFamilyCode
             });
 
-            saveSpaceCollection('family');
+            await saveSpaceCollection('family');
+            await pushFamilyNotification({
+                type: 'member_joined',
+                title: 'Anggota Keluarga Baru',
+                message: `${currentUser.name} menambahkan ${name} (${role}) ke keluarga.`,
+                targetPage: 'profil'
+            });
+            await loadFamilyNotifications();
             e.target.reset();
             toggleCustomRole('addMemRoleSelect', 'addMemRoleCustom', '');
             renderEditMemberOptions();
@@ -2923,6 +3168,10 @@
             if (menu && menu.classList.contains('show')) {
                 menu.classList.remove('show');
             }
+            const notifMenu = document.getElementById('notifMenu');
+            if (notifMenu && notifMenu.classList.contains('show')) {
+                notifMenu.classList.remove('show');
+            }
         });
 
         window.addEventListener('scroll', function() {
@@ -3101,6 +3350,12 @@
                 parentNode.replies.push(newReply);
                 openReplyBoxes.delete(boxKey);
                 saveSpaceCollection('gallery');
+                pushFamilyNotification({
+                    type: 'reply_added',
+                    title: 'Balasan Komentar Galeri',
+                    message: `${currentUser.name} membalas komentar ${parentNode.author}: "${text}"`,
+                    targetPage: 'beranda'
+                }).then(() => loadFamilyNotifications());
                 renderGallery();
             } else if (type === 'schedule') {
                 const sched = scheduleData.find(s => String(s.id) === String(targetId));
@@ -3112,6 +3367,12 @@
                 parentNode.replies.push(newReply);
                 openReplyBoxes.delete(boxKey);
                 saveSpaceCollection('schedule');
+                pushFamilyNotification({
+                    type: 'reply_added',
+                    title: 'Balasan Komentar Jadwal',
+                    message: `${currentUser.name} membalas komentar ${parentNode.author}: "${text}"`,
+                    targetPage: 'jadwal'
+                }).then(() => loadFamilyNotifications());
                 renderSchedules();
             }
         }
@@ -3208,6 +3469,12 @@
                 item.comments = item.comments || [];
                 item.comments.push(newComment);
                 saveSpaceCollection('gallery');
+                pushFamilyNotification({
+                    type: 'comment_added',
+                    title: 'Komentar Baru di Galeri',
+                    message: `${currentUser.name} mengomentari "${item.title}": "${text}"`,
+                    targetPage: 'beranda'
+                }).then(() => loadFamilyNotifications());
                 input.value = '';
                 renderGallery();
             } else if (type === 'schedule') {
@@ -3216,6 +3483,12 @@
                 sched.comments = sched.comments || [];
                 sched.comments.push(newComment);
                 saveSpaceCollection('schedule');
+                pushFamilyNotification({
+                    type: 'comment_added',
+                    title: 'Komentar Baru di Jadwal',
+                    message: `${currentUser.name} mengomentari jadwal "${sched.title}": "${text}"`,
+                    targetPage: 'jadwal'
+                }).then(() => loadFamilyNotifications());
                 input.value = '';
                 renderSchedules();
             }
@@ -3547,7 +3820,14 @@
                 familyCode: activeFamilyCode,
                 comments: []
             });
-            saveSpaceCollection('gallery');
+            await saveSpaceCollection('gallery');
+            await pushFamilyNotification({
+                type: 'gallery_added',
+                title: 'Foto Galeri Baru',
+                message: `${currentUser.name} mengunggah foto "${title}".`,
+                targetPage: 'beranda'
+            });
+            await loadFamilyNotifications();
             e.target.reset();
             renderGallery();
             alert('Foto berhasil ditambahkan ke Galeri Beranda!');
@@ -3591,7 +3871,14 @@
                 participants: [],
                 comments: []
             });
-            saveSpaceCollection('schedule');
+            await saveSpaceCollection('schedule');
+            await pushFamilyNotification({
+                type: 'schedule_added',
+                title: 'Jadwal Keluarga Baru',
+                message: `${currentUser.name} membuat jadwal "${title}" (${date} ${time}).`,
+                targetPage: 'jadwal'
+            });
+            await loadFamilyNotifications();
             e.target.reset();
             renderSchedules();
             alert('Jadwal baru berhasil disimpan!');
@@ -3812,6 +4099,12 @@
             galleryData = [];
             familyData = [];
             scheduleData = [];
+            notificationsData = [];
+            if (supabaseClient && notifChannel) {
+                supabaseClient.removeChannel(notifChannel);
+                notifChannel = null;
+            }
+            renderNotificationBell();
             updateAuthUI();
             refreshAllSpaceViews();
             checkDashboardAccess();
