@@ -2606,6 +2606,125 @@
             }
         }
 
+    
+        /* ==================== MOBILE BUTTON & HEADER COLLISION FIX ==================== */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap !important;
+                gap: 0.45rem !important;
+            }
+            .brand-box {
+                flex: 1 1 auto !important;
+                min-width: 0 !important;
+            }
+            .header-controls {
+                flex: 0 1 auto !important;
+                flex-wrap: wrap !important;
+                justify-content: flex-end !important;
+                gap: 0.35rem !important;
+                max-width: 100% !important;
+            }
+            .theme-toggle-btn,
+            .btn-cs-open,
+            .btn-auth-action {
+                height: 32px !important;
+                padding: 0.25rem 0.5rem !important;
+                font-size: 0.72rem !important;
+                white-space: nowrap !important;
+                flex-shrink: 0 !important;
+            }
+            .user-badge {
+                height: auto !important;
+                min-height: 32px !important;
+                padding: 0.25rem 0.45rem !important;
+                font-size: 0.68rem !important;
+                max-width: 100% !important;
+                flex-wrap: wrap !important;
+                gap: 0.3rem !important;
+            }
+            .user-badge span {
+                max-width: 110px !important;
+            }
+            .btn-logout {
+                padding: 0.22rem 0.42rem !important;
+                font-size: 0.66rem !important;
+                white-space: nowrap !important;
+                flex-shrink: 0 !important;
+            }
+            .nav-links {
+                order: 3 !important;
+                width: 100% !important;
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 0.28rem !important;
+                margin-top: 0.15rem !important;
+            }
+            .nav-btn {
+                width: 100% !important;
+                min-width: 0 !important;
+                padding: 0.42rem 0.2rem !important;
+                font-size: 0.66rem !important;
+                line-height: 1.15 !important;
+                letter-spacing: -0.2px !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+            .space-actions {
+                width: 100% !important;
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 0.4rem !important;
+            }
+            .space-actions .btn-secondary-accent {
+                flex: 1 1 calc(50% - 0.25rem) !important;
+                min-width: 0 !important;
+                text-align: center !important;
+                font-size: 0.72rem !important;
+                padding: 0.45rem 0.5rem !important;
+            }
+            .schedule-actions-bar {
+                flex-wrap: wrap !important;
+                gap: 0.4rem !important;
+            }
+            .schedule-actions-bar .btn-join,
+            .schedule-actions-bar .btn-flip-sched {
+                flex: 1 1 auto !important;
+                min-width: 120px !important;
+                text-align: center !important;
+                font-size: 0.74rem !important;
+                padding: 0.42rem 0.55rem !important;
+            }
+            .comment-actions {
+                flex-wrap: wrap !important;
+                gap: 0.35rem !important;
+            }
+            .reply-form {
+                flex-wrap: wrap !important;
+                gap: 0.3rem !important;
+            }
+            .reply-input {
+                flex: 1 1 100% !important;
+                min-width: 0 !important;
+            }
+            .btn-reply-send,
+            .btn-reply-cancel {
+                flex: 1 1 calc(50% - 0.2rem) !important;
+            }
+            .cat-add-box {
+                flex-wrap: wrap !important;
+                gap: 0.4rem !important;
+            }
+            .cat-add-box .form-control,
+            .cat-add-box .btn-secondary-accent {
+                flex: 1 1 100% !important;
+            }
+            .back-footer {
+                flex-wrap: wrap !important;
+                gap: 0.3rem !important;
+            }
+        }
+
     </style>
 </head>
 <body>
