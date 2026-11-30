@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="neon-blue">
+<html lang="id" data-theme="warm-cream">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,47 +14,65 @@
     </script>
     <script type="module" src="/src/supabase-client.js"></script>
     <style>
-        :root {
-            --bg-primary: #0a0e17;
-            --bg-secondary: #111827;
-            --bg-card: #1a2333;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent: #00f3ff;
-            --accent-hover: #00c4d6;
-            --accent-glow: rgba(0, 243, 255, 0.35);
-            --border-color: rgba(0, 243, 255, 0.25);
-            --danger: #ef4444;
+        :root,
+        [data-theme="warm-cream"] {
+            --bg-primary: #fdfaf5;
+            --bg-secondary: #f6efe2;
+            --bg-card: #ffffff;
+            --text-primary: #2b2623;
+            --text-secondary: #6b6058;
+            --accent: #d97736;
+            --accent-hover: #be6225;
+            --accent-glow: rgba(217, 119, 54, 0.22);
+            --border-color: #e6d7c1;
+            --danger: #dc2626;
             --wa-color: #25d366;
             --wa-hover: #1ebe5d;
         }
 
-        [data-theme="neon-blue"] {
-            --accent: #00f3ff;
-            --accent-hover: #00c4d6;
-            --accent-glow: rgba(0, 243, 255, 0.35);
-            --border-color: rgba(0, 243, 255, 0.25);
+        [data-theme="morning-sky"] {
+            --bg-primary: #f5f9fd;
+            --bg-secondary: #e8f1fa;
+            --bg-card: #ffffff;
+            --text-primary: #1e2d3d;
+            --text-secondary: #586c80;
+            --accent: #2b7de9;
+            --accent-hover: #1d64c4;
+            --accent-glow: rgba(43, 125, 233, 0.22);
+            --border-color: #cfe0f0;
+            --danger: #dc2626;
+            --wa-color: #25d366;
+            --wa-hover: #1ebe5d;
         }
 
-        [data-theme="emerald-green"] {
-            --accent: #10b981;
-            --accent-hover: #059669;
-            --accent-glow: rgba(16, 185, 129, 0.35);
-            --border-color: rgba(16, 185, 129, 0.25);
+        [data-theme="garden-sage"] {
+            --bg-primary: #f6faf6;
+            --bg-secondary: #e7f2e8;
+            --bg-card: #ffffff;
+            --text-primary: #203024;
+            --text-secondary: #566d5c;
+            --accent: #3b8c5a;
+            --accent-hover: #2d7147;
+            --accent-glow: rgba(59, 140, 90, 0.22);
+            --border-color: #cce1cf;
+            --danger: #dc2626;
+            --wa-color: #25d366;
+            --wa-hover: #1ebe5d;
         }
 
-        [data-theme="gold-yellow"] {
-            --accent: #fbbf24;
-            --accent-hover: #d97706;
-            --accent-glow: rgba(251, 191, 36, 0.35);
-            --border-color: rgba(251, 191, 36, 0.25);
-        }
-
-        [data-theme="blood-red"] {
-            --accent: #dc2626;
-            --accent-hover: #b91c1c;
-            --accent-glow: rgba(220, 38, 38, 0.4);
-            --border-color: rgba(220, 38, 38, 0.3);
+        [data-theme="blossom-rose"] {
+            --bg-primary: #fff8fa;
+            --bg-secondary: #fae9ef;
+            --bg-card: #ffffff;
+            --text-primary: #352329;
+            --text-secondary: #755660;
+            --accent: #d45d79;
+            --accent-hover: #b84661;
+            --accent-glow: rgba(212, 93, 121, 0.22);
+            --border-color: #f0d0da;
+            --danger: #dc2626;
+            --wa-color: #25d366;
+            --wa-hover: #1ebe5d;
         }
 
         * {
@@ -86,7 +104,7 @@
             position: sticky;
             top: 0;
             z-index: 500;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            box-shadow: 0 4px 18px rgba(43, 38, 35, 0.08);
             overflow: visible;
         }
 
@@ -215,7 +233,7 @@
             border: 1px solid var(--accent);
             border-radius: 10px;
             min-width: 175px;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.75);
+            box-shadow: 0 12px 28px rgba(43, 38, 35, 0.16);
             z-index: 9999;
             overflow: hidden;
             animation: fadeIn 0.2s ease;
@@ -236,7 +254,7 @@
             font-size: 0.85rem;
             cursor: pointer;
             display: block;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
+            border-bottom: 1px solid var(--border-color);
         }
 
         .theme-option:last-child {
@@ -244,7 +262,7 @@
         }
 
         .theme-option:hover {
-            background: rgba(255,255,255,0.08);
+            background: var(--bg-secondary);
             color: var(--accent);
         }
 
@@ -381,8 +399,8 @@
         .timestamp-info {
             font-size: 0.74rem;
             color: var(--text-secondary);
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
             border-radius: 8px;
             padding: 0.45rem 0.65rem;
             line-height: 1.45;
@@ -446,7 +464,7 @@
         .activity-actor-banner {
             font-size: 0.78rem;
             color: var(--accent);
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--bg-secondary);
             border: 1px solid var(--border-color);
             border-radius: 8px;
             padding: 0.35rem 0.65rem;
@@ -457,7 +475,7 @@
         .comments-box {
             margin-top: 0.5rem;
             padding-top: 0.65rem;
-            border-top: 1px solid rgba(255,255,255,0.08);
+            border-top: 1px solid var(--border-color);
             min-width: 0;
         }
 
@@ -489,7 +507,7 @@
         .comment-item.is-reply {
             margin-top: 0.35rem;
             margin-left: 0.7rem;
-            background: rgba(10, 14, 23, 0.78);
+            background: var(--bg-secondary);
             border-left: 2px solid var(--accent-hover);
         }
 
@@ -539,7 +557,7 @@
 
         .btn-reply-toggle {
             background: transparent;
-            border: 1px solid rgba(255,255,255,0.14);
+            border: 1px solid var(--border-color);
             color: var(--accent);
             font-size: 0.68rem;
             font-weight: 600;
@@ -591,7 +609,7 @@
         .btn-reply-cancel {
             background: transparent;
             color: var(--text-secondary);
-            border: 1px solid rgba(255,255,255,0.15);
+            border: 1px solid var(--border-color);
             border-radius: 6px;
             padding: 0.32rem 0.45rem;
             font-size: 0.72rem;
@@ -728,7 +746,7 @@
             font-size: 0.7rem;
             font-weight: 600;
             color: var(--accent);
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--bg-secondary);
             border: 1px solid var(--border-color);
             padding: 0.2rem 0.6rem;
             border-radius: 10px;
@@ -780,7 +798,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid var(--border-color);
             padding-bottom: 0.5rem;
             gap: 0.4rem;
         }
@@ -1352,7 +1370,7 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.82);
+            background: rgba(43, 38, 35, 0.45);
             backdrop-filter: blur(5px);
             display: none;
             justify-content: center;
@@ -1533,9 +1551,9 @@
                 min-width: unset;
                 width: auto;
                 z-index: 99999;
-                background: #131b2c;
+                background: var(--bg-card);
                 border: 1.5px solid var(--accent);
-                box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85);
+                box-shadow: 0 14px 34px rgba(43, 38, 35, 0.18);
             }
             .theme-option {
                 padding: 0.72rem 1rem;
@@ -1701,6 +1719,174 @@
                 grid-template-columns: 1fr;
             }
         }
+    
+        /* Pastikan kontrol auth (Login / Badge User + Logout) selalu rapi di baris atas */
+        #authSection {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .user-badge {
+            flex-wrap: nowrap;
+            white-space: nowrap;
+        }
+
+        /* Dashboard Compact & Dropdown Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 0.85rem;
+            align-items: start;
+        }
+
+        .dash-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+        }
+
+        .dash-dropdown-header {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--accent);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.15rem 0;
+            text-align: left;
+        }
+
+        .dash-dropdown-header:hover {
+            opacity: 0.9;
+        }
+
+        .dash-dropdown-arrow {
+            font-size: 0.85rem;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .dash-card.open .dash-dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dash-dropdown-body {
+            display: none;
+            margin-top: 0.75rem;
+            padding-top: 0.7rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .dash-card.open .dash-dropdown-body {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .dash-card .dash-desc {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.65rem;
+            line-height: 1.4;
+        }
+
+        .dash-card .form-group {
+            margin-bottom: 0.65rem;
+        }
+
+        .dash-card .form-group label {
+            font-size: 0.76rem;
+            margin-bottom: 0.22rem;
+        }
+
+        .dash-card .form-control {
+            padding: 0.45rem 0.65rem;
+            font-size: 0.8rem;
+            border-radius: 7px;
+        }
+
+        .dash-card .btn-submit {
+            padding: 0.55rem 0.75rem;
+            font-size: 0.82rem;
+            margin-top: 0.25rem;
+            border-radius: 7px;
+        }
+
+        .dash-card .cat-manage-list {
+            gap: 0.45rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .dash-card .cat-add-box {
+            margin-top: 0.55rem;
+            padding-top: 0.6rem;
+        }
+
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            .brand-box {
+                order: 1;
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+            .header-controls {
+                order: 2;
+                flex: 0 0 auto;
+                flex-wrap: nowrap;
+                align-items: center;
+                justify-content: flex-end;
+            }
+            .user-badge {
+                max-width: 195px;
+                padding: 0.28rem 0.45rem;
+                font-size: 0.68rem;
+                gap: 0.3rem;
+            }
+            .user-badge span {
+                max-width: 95px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .nav-links {
+                order: 3;
+                width: 100%;
+                margin-top: 0.1rem;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 0.65rem;
+            }
+            .dash-card {
+                padding: 0.7rem 0.85rem;
+            }
+            .dash-dropdown-header {
+                font-size: 0.9rem;
+            }
+        }
+
+    
+        .auth-below-bar {
+            display: none;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .auth-below-bar.active {
+            display: flex;
+        }
     </style>
 </head>
 <body>
@@ -1723,16 +1909,16 @@
             </nav>
 
             <div class="header-controls">
-                <!-- Dropdown Tema -->
+                <!-- Dropdown Tema Terang Keluarga -->
                 <div class="theme-dropdown" id="themeDropdown">
                     <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleThemeMenu(event)">
                         Tema &#9662;
                     </button>
                     <div class="theme-menu" id="themeMenu" onclick="event.stopPropagation()">
-                        <button type="button" class="theme-option active" data-theme-val="neon-blue" onclick="setTheme('neon-blue')">Biru Neon</button>
-                        <button type="button" class="theme-option" data-theme-val="emerald-green" onclick="setTheme('emerald-green')">Hijau Emerald</button>
-                        <button type="button" class="theme-option" data-theme-val="gold-yellow" onclick="setTheme('gold-yellow')">Kuning Emas</button>
-                        <button type="button" class="theme-option" data-theme-val="blood-red" onclick="setTheme('blood-red')">Merah Darah</button>
+                        <button type="button" class="theme-option active" data-theme-val="warm-cream" onclick="setTheme('warm-cream')">Krem Hangat</button>
+                        <button type="button" class="theme-option" data-theme-val="morning-sky" onclick="setTheme('morning-sky')">Langit Pagi</button>
+                        <button type="button" class="theme-option" data-theme-val="garden-sage" onclick="setTheme('garden-sage')">Taman Segar</button>
+                        <button type="button" class="theme-option" data-theme-val="blossom-rose" onclick="setTheme('blossom-rose')">Mekar Lembut</button>
                     </div>
                 </div>
 
@@ -1744,6 +1930,7 @@
     </header>
 
     <main>
+        <div id="authBelowSection" class="auth-below-bar"></div>
         <!-- HALAMAN 1: BERANDA (GALERI FOTO KELUARGA) -->
         <section id="page-beranda" class="page-section active">
             <div class="section-header">
@@ -1843,9 +2030,13 @@
 
             <div class="dashboard-grid" id="dashboardContent">
                 <!-- Form Tambah Anggota Keluarga (Diriku Sendiri, Ayah, Ibu, dll.) -->
-                <div class="dash-card">
-                    <h3>+ Tambah Anggota Keluarga</h3>
-                    <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.9rem;">Tambahkan nama kamu sendiri, Ayah, Ibu, atau anggota lain langsung ke dalam ruang keluarga milikmu.</p>
+                <div class="dash-card" id="dashDropAddMember">
+                    <button type="button" class="dash-dropdown-header" onclick="toggleDashDropdown('dashDropAddMember')">
+                        <span>+ Tambah Keluarga</span>
+                        <span class="dash-dropdown-arrow">&#9662;</span>
+                    </button>
+                    <div class="dash-dropdown-body">
+                    <p class="dash-desc">Tambahkan nama kamu sendiri, Ayah, Ibu, atau anggota lain langsung ke dalam ruang keluarga milikmu.</p>
                     <form onsubmit="handleAddFamilyMember(event)">
                         <div class="form-group">
                             <label>Nama Lengkap</label>
@@ -1892,12 +2083,17 @@
                         </div>
                         <button type="submit" class="btn-submit">Masuk ke Keluarga Saya</button>
                     </form>
+                    </div>
                 </div>
 
                 <!-- Form Edit / Hapus Profil Keluarga -->
-                <div class="dash-card">
-                    <h3>Edit Profil Anggota Keluarga</h3>
-                    <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.9rem;">Profil anggota muncul otomatis saat ada yang mendaftar atau login. Pilih anggota untuk memperbarui data atau menghapusnya.</p>
+                <div class="dash-card" id="dashDropEditMember">
+                    <button type="button" class="dash-dropdown-header" onclick="toggleDashDropdown('dashDropEditMember')">
+                        <span>Edit Keluarga</span>
+                        <span class="dash-dropdown-arrow">&#9662;</span>
+                    </button>
+                    <div class="dash-dropdown-body">
+                    <p class="dash-desc">Profil anggota muncul otomatis saat ada yang mendaftar atau login. Pilih anggota untuk memperbarui data atau menghapusnya.</p>
                     <form onsubmit="handleUpdateMember(event)">
                         <div class="form-group">
                             <label>Pilih Anggota Terdaftar</label>
@@ -1946,14 +2142,19 @@
                             <input type="file" id="editMemPhoto" class="form-control" accept="image/*">
                         </div>
                         <button type="submit" class="btn-submit">Simpan Perubahan Profil</button>
-                        <button type="button" class="btn-delete-small" style="width:100%; margin-top:0.6rem; padding:0.6rem; font-weight:600;" onclick="handleDeleteSelectedMember()">Hapus Profil Anggota Ini</button>
+                        <button type="button" class="btn-delete-small" style="width:100%; margin-top:0.5rem; padding:0.48rem; font-weight:600;" onclick="handleDeleteSelectedMember()">Hapus Profil Anggota Ini</button>
                     </form>
+                    </div>
                 </div>
 
                 <!-- Form Kelola Kategori Keluarga -->
-                <div class="dash-card">
-                    <h3>Kelola Kategori Keluarga</h3>
-                    <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.9rem;">Ubah nama kategori, tambahkan kategori baru, atau hapus kategori yang tidak diperlukan.</p>
+                <div class="dash-card" id="dashDropCategory">
+                    <button type="button" class="dash-dropdown-header" onclick="toggleDashDropdown('dashDropCategory')">
+                        <span>Kelola Kategori Keluarga</span>
+                        <span class="dash-dropdown-arrow">&#9662;</span>
+                    </button>
+                    <div class="dash-dropdown-body">
+                    <p class="dash-desc">Ubah nama kategori, tambahkan kategori baru, atau hapus kategori yang tidak diperlukan.</p>
                     <form onsubmit="handleSaveCategories(event)">
                         <div id="catManageList" class="cat-manage-list"></div>
                         <button type="submit" class="btn-submit">Simpan Perubahan Kategori</button>
@@ -1963,12 +2164,17 @@
                         <input type="text" id="newCategoryName" class="form-control" placeholder="Nama kategori baru...">
                         <button type="button" class="btn-secondary-accent" onclick="handleAddCategory()">+ Tambah</button>
                     </div>
+                    </div>
                 </div>
 
                 <!-- Form Tambah Foto Galeri -->
-                <div class="dash-card">
-                    <h3>+ Tambah Foto ke Galeri</h3>
-                    <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.9rem;">Abadikan momen terbaik agar tampil di halaman Beranda.</p>
+                <div class="dash-card" id="dashDropGallery">
+                    <button type="button" class="dash-dropdown-header" onclick="toggleDashDropdown('dashDropGallery')">
+                        <span>+ Tambah Galery</span>
+                        <span class="dash-dropdown-arrow">&#9662;</span>
+                    </button>
+                    <div class="dash-dropdown-body">
+                    <p class="dash-desc">Abadikan momen terbaik agar tampil di halaman Beranda.</p>
                     <form onsubmit="handleAddPhoto(event)">
                         <div class="form-group">
                             <label>Judul / Momen Foto</label>
@@ -1984,12 +2190,17 @@
                         </div>
                         <button type="submit" class="btn-submit">Simpan ke Galeri</button>
                     </form>
+                    </div>
                 </div>
 
                 <!-- Form Tambah Jadwal Keluarga -->
-                <div class="dash-card">
-                    <h3>+ Tambah Jadwal Keluarga</h3>
-                    <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.9rem;">Atur waktu mulai dan waktu selesai (habis). Jika waktu habis sudah lewat, jadwal otomatis masuk ke History.</p>
+                <div class="dash-card" id="dashDropSchedule">
+                    <button type="button" class="dash-dropdown-header" onclick="toggleDashDropdown('dashDropSchedule')">
+                        <span>+ Tambah Acara</span>
+                        <span class="dash-dropdown-arrow">&#9662;</span>
+                    </button>
+                    <div class="dash-dropdown-body">
+                    <p class="dash-desc">Atur waktu mulai dan waktu selesai (habis). Jika waktu habis sudah lewat, jadwal otomatis masuk ke History.</p>
                     <form onsubmit="handleAddSchedule(event)">
                         <div class="form-group">
                             <label>Nama Kegiatan / Acara</label>
@@ -2021,6 +2232,7 @@
                         </div>
                         <button type="submit" class="btn-submit">Simpan Jadwal</button>
                     </form>
+                    </div>
                 </div>
             </div>
         </section>
@@ -2501,7 +2713,7 @@
         async function init() {
             loadCleanStateOnFirstVisit();
 
-            const savedTheme = localStorage.getItem('yf_theme') || 'neon-blue';
+            const savedTheme = localStorage.getItem('yf_theme') || 'warm-cream';
             applyTheme(savedTheme);
             updateAuthUI();
             refreshAllSpaceViews();
@@ -3014,6 +3226,14 @@
             applyTheme(themeName);
             localStorage.setItem('yf_theme', themeName);
             document.getElementById('themeMenu').classList.remove('show');
+        }
+
+
+        function toggleDashDropdown(cardId) {
+            const card = document.getElementById(cardId);
+            if (card) {
+                card.classList.toggle('open');
+            }
         }
 
         function switchPage(pageId, btnEl) {
@@ -3891,15 +4111,24 @@
 
         function updateAuthUI() {
             const authSec = document.getElementById('authSection');
+            const authBelowSec = document.getElementById('authBelowSection');
             if (currentUser) {
-                authSec.innerHTML = `
-                    <div class="user-badge">
-                        <img src="${escapeHtml(safeImageSource(currentUser.photo))}" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid var(--accent);">
-                        <span><strong>${escapeHtml(currentUser.name)}</strong> (${escapeHtml(currentUser.role)})</span>
-                        <button class="btn-logout" onclick="handleLogout()">Logout</button>
-                    </div>
-                `;
+                authSec.innerHTML = '';
+                if (authBelowSec) {
+                    authBelowSec.classList.add('active');
+                    authBelowSec.innerHTML = `
+                        <div class="user-badge">
+                            <img src="${escapeHtml(safeImageSource(currentUser.photo))}" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid var(--accent);">
+                            <span><strong>${escapeHtml(currentUser.name)}</strong> (${escapeHtml(currentUser.role)})</span>
+                            <button class="btn-logout" onclick="handleLogout()">Logout</button>
+                        </div>
+                    `;
+                }
             } else {
+                if (authBelowSec) {
+                    authBelowSec.classList.remove('active');
+                    authBelowSec.innerHTML = '';
+                }
                 authSec.innerHTML = `<button class="btn-auth-action" onclick="openAuthModal('login')">Login / Sign Up</button>`;
             }
         }
