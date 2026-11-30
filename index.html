@@ -2108,54 +2108,70 @@
                 gap: 0.7rem;
             }
             .flip-card {
-                height: 315px;
+                aspect-ratio: 1 / 1;
+                height: auto;
+                min-height: 156px;
             }
             .flip-card-front, .flip-card-back {
-                padding: 0.75rem 0.6rem;
+                padding: 0.5rem 0.45rem;
                 border-radius: 12px;
             }
             .card-top-category {
-                top: 8px;
-                right: 8px;
-                font-size: 0.6rem;
-                padding: 0.15rem 0.45rem;
+                top: 6px;
+                right: 6px;
+                font-size: 0.54rem;
+                padding: 0.1rem 0.38rem;
+                max-width: 78%;
             }
             .member-avatar-front {
-                width: 76px;
-                height: 76px;
-                margin-bottom: 0.6rem;
+                width: 48px;
+                height: 48px;
+                margin-top: 0.45rem;
+                margin-bottom: 0.32rem;
+                border-width: 2px;
             }
             .member-name-front {
-                font-size: 0.92rem;
-                margin-bottom: 0.3rem;
+                font-size: 0.78rem;
+                margin-bottom: 0.16rem;
+                line-height: 1.15;
             }
             .member-reg-front {
-                font-size: 0.63rem;
-                margin-bottom: 0.35rem;
+                font-size: 0.55rem;
+                margin-bottom: 0.2rem;
+                line-height: 1.2;
             }
             .flip-hint {
-                font-size: 0.64rem;
+                font-size: 0.54rem;
+                line-height: 1.15;
+            }
+            .back-header {
+                padding-bottom: 0.25rem;
             }
             .back-header h4 {
-                font-size: 0.82rem;
+                font-size: 0.72rem;
             }
             .member-badge {
-                font-size: 0.6rem;
-                padding: 0.14rem 0.4rem;
+                font-size: 0.52rem;
+                padding: 0.1rem 0.32rem;
             }
             .member-details {
-                font-size: 0.67rem;
-                gap: 0.18rem;
-                margin: 0.25rem 0;
+                font-size: 0.56rem;
+                gap: 0.1rem;
+                margin: 0.15rem 0;
+                line-height: 1.2;
             }
             .btn-wa-card, .btn-wa-disabled {
-                font-size: 0.65rem;
-                padding: 0.35rem 0.45rem;
-                margin-bottom: 0.25rem;
+                font-size: 0.56rem;
+                padding: 0.24rem 0.35rem;
+                margin-bottom: 0.18rem;
+                border-radius: 6px;
+            }
+            .back-footer {
+                padding-top: 0.22rem;
             }
             .btn-delete-small {
-                font-size: 0.65rem;
-                padding: 0.22rem 0.45rem;
+                font-size: 0.55rem;
+                padding: 0.15rem 0.35rem;
             }
 
             .form-row-2 {
@@ -2725,6 +2741,405 @@
             }
         }
 
+    
+        /* ==================== VISUAL POLISH & ANTI-POLOS ENHANCEMENTS ==================== */
+        body {
+            background-image:
+                radial-gradient(circle at 12% 8%, var(--accent-glow) 0%, transparent 34%),
+                radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 38%),
+                linear-gradient(180deg, var(--bg-primary) 0%, color-mix(in srgb, var(--bg-secondary) 45%, var(--bg-primary)) 100%);
+            background-attachment: fixed;
+        }
+
+        header {
+            background: color-mix(in srgb, var(--bg-secondary) 86%, transparent);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .section-header {
+            position: relative;
+            background: linear-gradient(135deg, var(--bg-card) 0%, color-mix(in srgb, var(--bg-secondary) 65%, var(--bg-card)) 100%);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--accent);
+            border-radius: 14px;
+            padding: 1.15rem 1.35rem;
+            box-shadow: 0 6px 20px rgba(43, 38, 35, 0.05);
+        }
+
+        .section-header h2 {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .page-toolbar {
+            background: color-mix(in srgb, var(--bg-card) 82%, var(--bg-secondary));
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.65rem 0.85rem;
+            box-shadow: 0 3px 12px rgba(43, 38, 35, 0.04);
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 14px;
+            background: linear-gradient(180deg, var(--bg-card) 0%, color-mix(in srgb, var(--bg-secondary) 35%, var(--bg-card)) 100%);
+            box-shadow: 0 8px 22px rgba(43, 38, 35, 0.08);
+            transform: translateY(0);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 14px 30px var(--accent-glow);
+        }
+
+        .photo-card img {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .photo-title {
+            color: var(--text-primary);
+            letter-spacing: -0.2px;
+        }
+
+        .flip-card-front, .flip-card-back {
+            background: linear-gradient(160deg, var(--bg-card) 0%, color-mix(in srgb, var(--bg-secondary) 55%, var(--bg-card)) 100%);
+            box-shadow: 0 10px 24px rgba(43, 38, 35, 0.09);
+        }
+
+        .flip-card:hover .flip-card-inner {
+            filter: drop-shadow(0 8px 18px var(--accent-glow));
+        }
+
+        .schedule-face, .schedule-face-back {
+            background: linear-gradient(145deg, var(--bg-card) 0%, color-mix(in srgb, var(--bg-secondary) 42%, var(--bg-card)) 100%);
+            box-shadow: 0 8px 24px rgba(43, 38, 35, 0.07);
+        }
+
+        .schedule-date {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, color-mix(in srgb, var(--accent) 14%, var(--bg-secondary)) 100%);
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        .motivation-sidebar {
+            background: linear-gradient(165deg, var(--bg-card) 0%, color-mix(in srgb, var(--bg-secondary) 60%, var(--bg-card)) 100%);
+            box-shadow: 0 10px 28px rgba(43, 38, 35, 0.08), 0 0 18px var(--accent-glow);
+        }
+
+        .quote-card {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 3px 10px rgba(43, 38, 35, 0.04);
+        }
+
+        .dash-card {
+            background: linear-gradient(160deg, var(--bg-card) 0%, color-mix(in srgb, var(--bg-secondary) 45%, var(--bg-card)) 100%);
+            box-shadow: 0 6px 18px rgba(43, 38, 35, 0.06);
+        }
+
+        .dash-card:hover {
+            border-color: color-mix(in srgb, var(--accent) 65%, var(--border-color));
+            box-shadow: 0 10px 24px var(--accent-glow);
+        }
+
+        .btn-submit, .btn-auth-action, .btn-comment-send {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        .btn-submit:hover, .btn-auth-action:hover, .btn-comment-send:hover {
+            filter: brightness(1.04);
+            box-shadow: 0 6px 18px var(--accent-glow);
+        }
+
+        .nav-btn.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+        }
+
+        .theme-option.active, .filter-btn.active, .auth-tab.active, .cs-tab.active, .page-num-btn.active, .member-badge {
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+        }
+
+        .btn-join {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: #ffffff;
+        }
+
+        .btn-join.joined {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .section-header {
+                padding: 0.85rem 1rem;
+                border-radius: 12px;
+                margin-bottom: 1rem;
+            }
+            .page-toolbar {
+                padding: 0.5rem 0.65rem;
+                border-radius: 10px;
+            }
+        }
+
+    
+        /* ==================== ENGAGING UI & ANTI-BORING ENHANCEMENTS ==================== */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.28;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        .vibe-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+            padding: 0.6rem 0.9rem;
+            border-radius: 12px;
+            background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 11%, var(--bg-card)) 0%, var(--bg-card) 65%, color-mix(in srgb, var(--bg-secondary) 80%, var(--bg-card)) 100%);
+            border: 1px solid var(--border-color);
+            font-size: 0.78rem;
+        }
+
+        .vibe-pills {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .vibe-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.22rem 0.6rem;
+            border-radius: 999px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .vibe-pill .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: yfPulseDot 2s infinite ease-in-out;
+        }
+
+        @keyframes yfPulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.45); opacity: 0.55; }
+        }
+
+        .btn-vibe-spark {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 0.28rem 0.65rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-vibe-spark:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .photo-card::after, .schedule-face::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+
+        .photo-card:hover::after, .schedule-face:hover::after {
+            left: 140%;
+        }
+
+        .schedule-group-header h3::before {
+            content: "";
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin-right: 0.5rem;
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        @media (max-width: 768px) {
+            .vibe-strip {
+                padding: 0.5rem 0.65rem;
+                font-size: 0.7rem;
+                gap: 0.4rem;
+            }
+            .vibe-pill {
+                font-size: 0.64rem;
+                padding: 0.16rem 0.48rem;
+            }
+            .btn-vibe-spark {
+                font-size: 0.64rem;
+                padding: 0.22rem 0.5rem;
+            }
+        }
+
+    
+        /* ==================== 5 FITUR TAMBAHAN YOUR FAMILY ==================== */
+        .photo-img-wrap {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .photo-img-wrap:hover img {
+            transform: scale(1.03);
+        }
+        .photo-img-wrap img {
+            transition: transform 0.3s ease;
+        }
+        .photo-fav-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--accent);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 0.2rem 0.55rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+        .photo-fav-badge.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .reaction-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.32rem;
+            margin-top: 0.25rem;
+        }
+        .reaction-chip {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 999px;
+            padding: 0.16rem 0.48rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.22rem;
+        }
+        .reaction-chip:hover, .reaction-chip.reacted {
+            border-color: var(--accent);
+            background: color-mix(in srgb, var(--accent) 16%, var(--bg-secondary));
+            color: var(--accent);
+        }
+        .family-spotlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 0.85rem;
+            margin-bottom: 1.15rem;
+        }
+        .spotlight-card {
+            background: linear-gradient(145deg, var(--bg-card) 0%, color-mix(in srgb, var(--bg-secondary) 55%, var(--bg-card)) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            box-shadow: 0 4px 14px rgba(43, 38, 35, 0.05);
+        }
+        .spotlight-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+        }
+        .spotlight-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            max-height: 125px;
+            overflow-y: auto;
+        }
+        .spotlight-item {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 0.38rem 0.6rem;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+        .shoutout-form {
+            display: flex;
+            gap: 0.35rem;
+            margin-top: 0.5rem;
+        }
+        .lightbox-box {
+            max-width: 680px;
+            width: 100%;
+        }
+        .lightbox-img {
+            width: 100%;
+            max-height: 62vh;
+            object-fit: contain;
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            margin-bottom: 0.75rem;
+        }
+        @media (max-width: 768px) {
+            .family-spotlight-grid {
+                grid-template-columns: 1fr;
+                gap: 0.6rem;
+                margin-bottom: 0.85rem;
+            }
+            .spotlight-card {
+                padding: 0.7rem 0.8rem;
+            }
+            .reaction-chip {
+                font-size: 0.64rem;
+                padding: 0.14rem 0.4rem;
+            }
+            .shoutout-form {
+                flex-direction: column;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -2777,11 +3192,43 @@
                 <h2>Galeri Foto Keluarga</h2>
                 <p class="section-subtitle">Kumpulan potret hangat dan kenangan berharga dari setiap momen kebersamaan keluarga kita.</p>
             </div>
+            <div class="vibe-strip" id="berandaVibeStrip">
+                <div class="vibe-pills">
+                    <span class="vibe-pill"><span class="dot"></span><span id="vibePhotoCount">0 Kenangan</span></span>
+                    <span class="vibe-pill" id="vibeMemberCount">0 Anggota</span>
+                    <span class="vibe-pill" id="vibeScheduleCount">0 Jadwal Aktif</span>
+                </div>
+                <button type="button" class="btn-vibe-spark" onclick="sparkWarmGreeting()">Sapaan Hangat Keluarga</button>
+            </div>
+            <div class="family-spotlight-grid" id="familySpotlightGrid">
+                <div class="spotlight-card">
+                    <div class="spotlight-title">
+                        <span>Radar Ulang Tahun Terdekat</span>
+                        <span style="font-size:0.68rem;color:var(--text-secondary);">Otomatis</span>
+                    </div>
+                    <div class="spotlight-list" id="birthdayRadarList"></div>
+                </div>
+                <div class="spotlight-card">
+                    <div class="spotlight-title">
+                        <span>Papan Ucapan & Kabar Hangat</span>
+                        <button type="button" class="btn-vibe-spark" onclick="playRandomMemory()">Putar Kenangan</button>
+                    </div>
+                    <div class="spotlight-list" id="familyShoutoutsList"></div>
+                    <form class="shoutout-form" onsubmit="handleAddShoutout(event)">
+                        <input type="text" id="shoutoutInput" class="comment-input" placeholder="Tulis kabar baik atau ucapan singkat..." required>
+                        <button type="submit" class="btn-comment-send">Kirim</button>
+                    </form>
+                </div>
+            </div>
             <div class="page-toolbar">
                 <div class="search-box-wrap">
                     <input type="search" id="gallerySearchInput" class="search-input" placeholder="Cari judul foto, pengupload, atau tanggal..." oninput="handleGallerySearch(this.value)">
                 </div>
-                <div class="page-meta-info" id="galleryPageInfo"></div>
+                <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                    <button type="button" class="filter-btn active" id="btnGalFilterAll" onclick="setGalleryFavFilter(false)">Semua Foto</button>
+                    <button type="button" class="filter-btn" id="btnGalFilterFav" onclick="setGalleryFavFilter(true)">Favorit</button>
+                    <div class="page-meta-info" id="galleryPageInfo"></div>
+                </div>
             </div>
             <div class="gallery-grid" id="galleryContainer"></div>
             <div class="pagination-bar" id="galleryPagination"></div>
@@ -2814,6 +3261,15 @@
                 <p class="section-subtitle">Rencana kegiatan yang sedang berjalan serta riwayat jadwal yang sudah selesai. Tekan <strong>Ikut</strong> untuk mendaftar dan balik kartu untuk melihat foto profil peserta.</p>
             </div>
 
+            <div class="page-toolbar" style="margin-bottom:1.1rem;">
+                <div class="search-box-wrap">
+                    <input type="search" id="scheduleSearchInput" class="search-input" placeholder="Cari nama acara, lokasi, atau pembuat jadwal..." oninput="handleScheduleSearch(this.value)">
+                </div>
+                <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                    <button type="button" class="filter-btn active" id="btnSchedFilterAll" onclick="setScheduleJoinedFilter(false)">Semua Jadwal</button>
+                    <button type="button" class="filter-btn" id="btnSchedFilterJoined" onclick="setScheduleJoinedFilter(true)">Yang Aku Ikuti</button>
+                </div>
+            </div>
             <div class="schedule-layout">
                 <div class="schedule-sections-stack">
                     <!-- Jadwal Sedang Berjalan / Aktif -->
@@ -2837,18 +3293,23 @@
 
                 <!-- Sidebar Kanan: Kata-kata Motivasi Kebahagiaan Keluarga -->
                 <aside class="motivation-sidebar">
-                    <h3>Pesan Hangat Keluarga</h3>
-                    <div class="quote-card">
-                        <p class="quote-text">"Harta paling berharga bukanlah apa yang kita miliki di dunia, melainkan tawa dan kebahagiaan keluarga yang selalu menanti di rumah."</p>
-                        <div class="quote-author">&mdash; Pengingat Hari Ini</div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:1rem;padding-bottom:0.6rem;border-bottom:1px solid var(--border-color);">
+                        <h3 style="margin:0;padding:0;border:none;">Pesan Hangat Keluarga</h3>
+                        <button type="button" class="btn-vibe-spark" onclick="cycleFamilyQuotes()">Ganti Pesan</button>
                     </div>
-                    <div class="quote-card">
-                        <p class="quote-text">"Kesibukan boleh datang silih berganti, tetapi meluangkan waktu bersama keluarga adalah investasi kebahagiaan yang tak pernah ternilai."</p>
-                        <div class="quote-author">&mdash; Kebersamaan Utama</div>
-                    </div>
-                    <div class="quote-card">
-                        <p class="quote-text">"Rumah terbaik bukanlah bangunan yang megah, melainkan tempat di mana hati seluruh anggota keluarga saling menjaga dan menyayangi."</p>
-                        <div class="quote-author">&mdash; Harmoni Keluarga</div>
+                    <div id="motivationQuotesList">
+                        <div class="quote-card">
+                            <p class="quote-text">"Harta paling berharga bukanlah apa yang kita miliki di dunia, melainkan tawa dan kebahagiaan keluarga yang selalu menanti di rumah."</p>
+                            <div class="quote-author">&mdash; Pengingat Hari Ini</div>
+                        </div>
+                        <div class="quote-card">
+                            <p class="quote-text">"Kesibukan boleh datang silih berganti, tetapi meluangkan waktu bersama keluarga adalah investasi kebahagiaan yang tak pernah ternilai."</p>
+                            <div class="quote-author">&mdash; Kebersamaan Utama</div>
+                        </div>
+                        <div class="quote-card">
+                            <p class="quote-text">"Rumah terbaik bukanlah bangunan yang megah, melainkan tempat di mana hati seluruh anggota keluarga saling menjaga dan menyayangi."</p>
+                            <div class="quote-author">&mdash; Harmoni Keluarga</div>
+                        </div>
                     </div>
                 </aside>
             </div>
@@ -4372,21 +4833,75 @@
             }
         }
 
+        
+        const EXTRA_FAMILY_QUOTE_SETS = [
+            [
+                { text: "Satu cerita sederhana di meja makan sering kali menjadi kenangan paling indah yang diingat bertahun-tahun kemudian.", author: "Cerita Meja Makan" },
+                { text: "Saling mendengarkan tanpa menghakimi adalah cara paling tulus untuk menguatkan satu sama lain di rumah.", author: "Ruang Saling Menguatkan" },
+                { text: "Langkah kecil yang kita rayakan bersama hari ini akan menjadi senyum hangat di masa depan.", author: "Langkah Bersama" }
+            ],
+            [
+                { text: "Di mana pun kita melangkah, keluarga adalah pelabuhan pertama tempat lelah berubah menjadi syukur.", author: "Pelabuhan Hati" },
+                { text: "Kejutan kecil, kabar singkat, dan tawa ringan selalu punya cara untuk mencerahkan hari.", author: "Hangat Setiap Hari" },
+                { text: "Kebersamaan tidak butuh acara mewah—cukup hadir sepenuh hati untuk orang-orang tersayang.", author: "Hadir Sepenuh Hati" }
+            ]
+        ];
+        let familyQuoteSetIdx = 0;
+
+        function cycleFamilyQuotes() {
+            const listEl = document.getElementById('motivationQuotesList');
+            if (!listEl) return;
+            familyQuoteSetIdx = (familyQuoteSetIdx + 1) % EXTRA_FAMILY_QUOTE_SETS.length;
+            const set = EXTRA_FAMILY_QUOTE_SETS[familyQuoteSetIdx];
+            listEl.innerHTML = set.map(q => `
+                <div class="quote-card">
+                    <p class="quote-text">"${escapeHtml(q.text)}"</p>
+                    <div class="quote-author">&mdash; ${escapeHtml(q.author)}</div>
+                </div>
+            `).join('');
+            playKlingSound();
+        }
+
+        function sparkWarmGreeting() {
+            const greetings = [
+                "Semoga hari keluarga kamu penuh tawa, kabar baik, dan momen manis!",
+                "Jangan lupa cek jadwal kebersamaan dan tambahkan foto kenangan baru ya!",
+                "Keluarga yang saling terhubung bikin hari-hari terasa lebih hangat."
+            ];
+            const msg = greetings[Math.floor(Math.random() * greetings.length)];
+            notifyDashboardUpload("Sapaan Your Family", msg);
+        }
+
+        function updateVibeCounters() {
+            const pEl = document.getElementById('vibePhotoCount');
+            const mEl = document.getElementById('vibeMemberCount');
+            const sEl = document.getElementById('vibeScheduleCount');
+            const activeScheds = scheduleData.filter(s => !isScheduleExpired(s)).length;
+            if (pEl) pEl.textContent = `${galleryData.length} Kenangan`;
+            if (mEl) mEl.textContent = `${familyData.length} Anggota`;
+            if (sEl) sEl.textContent = `${activeScheds} Jadwal Aktif`;
+        }
+
         function renderGallery() {
             const container = document.getElementById('galleryContainer');
             const pagEl = document.getElementById('galleryPagination');
             const infoEl = document.getElementById('galleryPageInfo');
+            updateVibeCounters();
 
-            const filtered = gallerySearchQuery
-                ? galleryData.filter(item => {
-                    const hay = [
-                        item.title,
-                        item.date,
-                        item.uploadedBy
-                    ].join(' ').toLowerCase();
-                    return hay.includes(gallerySearchQuery);
-                })
-                : galleryData;
+            renderBirthdayRadar();
+            renderFamilyShoutouts();
+            const filtered = galleryData.filter(item => {
+                if (galleryFavOnly) {
+                    const favs = Array.isArray(item.favorites) ? item.favorites : [];
+                    const uid = currentUser ? String(currentUser.id || currentUser.name) : '';
+                    if (!uid || !favs.includes(uid)) return false;
+                }
+                if (gallerySearchQuery) {
+                    const hay = [item.title, item.date, item.uploadedBy].join(' ').toLowerCase();
+                    if (!hay.includes(gallerySearchQuery)) return false;
+                }
+                return true;
+            });
 
             const totalItems = filtered.length;
             const totalPages = Math.max(1, Math.ceil(totalItems / GALLERY_PAGE_SIZE));
@@ -4413,13 +4928,19 @@
                     ? formatDateTimeIndo(item.uploadedAt)
                     : (item.date || 'Belum tercatat');
 
+                const favList = Array.isArray(item.favorites) ? item.favorites : [];
+                const isFav = currentUser ? favList.includes(String(currentUser.id || currentUser.name)) : false;
                 return `
                 <div class="photo-card">
-                    <img src="${escapeHtml(safeImageSource(item.img))}" alt="${escapeHtml(item.title)}">
+                    <div class="photo-img-wrap" onclick="openPhotoLightbox(${inlineSafeInteger(item.id)})">
+                        <img src="${escapeHtml(safeImageSource(item.img))}" alt="${escapeHtml(item.title)}">
+                        <button type="button" class="photo-fav-badge ${isFav ? 'active' : ''}" onclick="togglePhotoFavorite(event, ${inlineSafeInteger(item.id)})">${isFav ? '★ Favorit' : '☆ Favorit'} (${favList.length})</button>
+                    </div>
                     <div class="photo-info">
                         <div class="activity-actor-banner">${escapeHtml(uploaderName)} telah menambahkan galeri</div>
                         <div class="photo-title">${escapeHtml(item.title)}</div>
                         <div class="photo-meta">Tanggal Momen: ${escapeHtml(item.date)}</div>
+                        ${buildReactionsHtml(item)}
                         <div class="timestamp-info">
                             <strong>Diupload:</strong> ${escapeHtml(uploadedAtText)}
                         </div>
@@ -4708,7 +5229,20 @@
             const activeItems = [];
             const historyItems = [];
 
-            scheduleData.forEach(s => {
+            const filteredSchedules = scheduleData.filter(s => {
+                if (scheduleJoinedOnly) {
+                    if (!currentUser) return false;
+                    const parts = Array.isArray(s.participants) ? s.participants : [];
+                    if (!parts.some(p => String(p).toLowerCase() === currentUser.name.toLowerCase())) return false;
+                }
+                if (scheduleSearchQuery) {
+                    const hay = [s.title, s.desc, s.createdBy, s.date].join(' ').toLowerCase();
+                    if (!hay.includes(scheduleSearchQuery)) return false;
+                }
+                return true;
+            });
+
+            filteredSchedules.forEach(s => {
                 if (isScheduleExpired(s)) {
                     historyItems.push(s);
                 } else {
@@ -5060,6 +5594,196 @@
             }
         }
 
+
+        /* ==================== 5 FITUR TAMBAHAN ==================== */
+        const QUICK_EMOJIS = ["❤️", "😂", "🥰", "👏"];
+        let galleryFavOnly = false;
+        let scheduleSearchQuery = '';
+        let scheduleJoinedOnly = false;
+        let familyShoutouts = [];
+
+        function loadLocalShoutouts() {
+            try {
+                const raw = JSON.parse(localStorage.getItem('yf_family_shoutouts') || '[]');
+                if (Array.isArray(raw)) familyShoutouts = raw;
+            } catch (_) {}
+        }
+
+        function setGalleryFavFilter(onlyFav) {
+            galleryFavOnly = Boolean(onlyFav);
+            currentGalleryPage = 1;
+            const bAll = document.getElementById('btnGalFilterAll');
+            const bFav = document.getElementById('btnGalFilterFav');
+            if (bAll) bAll.classList.toggle('active', !galleryFavOnly);
+            if (bFav) bFav.classList.toggle('active', galleryFavOnly);
+            renderGallery();
+        }
+
+        function togglePhotoFavorite(e, photoId) {
+            e.stopPropagation();
+            if (!currentUser) {
+                alert('Silakan Login terlebih dahulu untuk menandai foto favorit.');
+                openAuthModal('login');
+                return;
+            }
+            const item = galleryData.find(p => String(p.id) === String(photoId));
+            if (!item) return;
+            item.favorites = Array.isArray(item.favorites) ? item.favorites : [];
+            const uid = String(currentUser.id || currentUser.name);
+            const idx = item.favorites.indexOf(uid);
+            if (idx === -1) {
+                item.favorites.push(uid);
+                playKlingSound();
+            } else {
+                item.favorites.splice(idx, 1);
+            }
+            saveSpaceCollection('gallery');
+            renderGallery();
+        }
+
+        function togglePhotoReaction(e, photoId, emoji) {
+            e.stopPropagation();
+            if (!currentUser) {
+                alert('Silakan Login terlebih dahulu untuk memberi reaksi.');
+                openAuthModal('login');
+                return;
+            }
+            const item = galleryData.find(p => String(p.id) === String(photoId));
+            if (!item) return;
+            item.reactions = item.reactions && typeof item.reactions === 'object' ? item.reactions : {};
+            const list = Array.isArray(item.reactions[emoji]) ? item.reactions[emoji] : [];
+            const actor = String(currentUser.name || currentUser.id);
+            const idx = list.indexOf(actor);
+            if (idx === -1) {
+                list.push(actor);
+                playKlingSound();
+            } else {
+                list.splice(idx, 1);
+            }
+            item.reactions[emoji] = list;
+            saveSpaceCollection('gallery');
+            renderGallery();
+        }
+
+        function buildReactionsHtml(item) {
+            const rx = item.reactions && typeof item.reactions === 'object' ? item.reactions : {};
+            const actor = currentUser ? String(currentUser.name || currentUser.id) : '';
+            return `<div class="reaction-bar">` + QUICK_EMOJIS.map(em => {
+                const users = Array.isArray(rx[em]) ? rx[em] : [];
+                const active = actor && users.includes(actor);
+                return `<button type="button" class="reaction-chip ${active ? 'reacted' : ''}" onclick="togglePhotoReaction(event, ${inlineSafeInteger(item.id)}, ${inlineJsString(em)})">${em} <span>${users.length}</span></button>`;
+            }).join('') + `</div>`;
+        }
+
+        function openPhotoLightbox(photoId) {
+            const item = galleryData.find(p => String(p.id) === String(photoId));
+            if (!item) return;
+            const modal = document.getElementById('photoLightboxModal');
+            if (!modal) return;
+            document.getElementById('lightboxTitle').textContent = item.title || 'Kenangan Keluarga';
+            const whenTxt = item.uploadedAt ? formatDateTimeIndo(item.uploadedAt) : (item.date || '');
+            document.getElementById('lightboxMeta').textContent = `Oleh ${item.uploadedBy || 'Anggota Keluarga'} • Momen: ${item.date || '-'} • ${whenTxt}`;
+            document.getElementById('lightboxImg').src = safeImageSource(item.img);
+            document.getElementById('lightboxReactions').innerHTML = buildReactionsHtml(item);
+            modal.classList.add('active');
+        }
+
+        function closePhotoLightbox() {
+            const modal = document.getElementById('photoLightboxModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        function playRandomMemory() {
+            if (!Array.isArray(galleryData) || galleryData.length === 0) {
+                sparkWarmGreeting();
+                return;
+            }
+            const pick = galleryData[Math.floor(Math.random() * galleryData.length)];
+            openPhotoLightbox(pick.id);
+            notifyDashboardUpload('Kenangan Terpilih', `"${pick.title}" — potret hangat dari ${pick.uploadedBy || 'keluarga'}.`);
+        }
+
+        function renderBirthdayRadar() {
+            const box = document.getElementById('birthdayRadarList');
+            if (!box) return;
+            const withDob = (familyData || []).filter(m => m && m.dob);
+            if (withDob.length === 0) {
+                box.innerHTML = `<div class="spotlight-item">Tambahkan tanggal lahir anggota keluarga agar radar ulang tahun aktif otomatis.</div>`;
+                return;
+            }
+            const now = new Date();
+            const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const ranked = withDob.map(m => {
+                const parts = String(m.dob).split('-');
+                const month = Number(parts[1]) - 1;
+                const day = Number(parts[2]);
+                let nextBday = new Date(now.getFullYear(), month, day);
+                if (isNaN(nextBday.getTime())) return null;
+                if (nextBday < todayStart) {
+                    nextBday = new Date(now.getFullYear() + 1, month, day);
+                }
+                const diffDays = Math.round((nextBday - todayStart) / (1000 * 60 * 60 * 24));
+                return { name: m.name, role: m.role || 'Keluarga', diffDays, nextBday };
+            }).filter(Boolean).sort((a, b) => a.diffDays - b.diffDays).slice(0, 3);
+
+            box.innerHTML = ranked.map(item => {
+                const whenLabel = item.diffDays === 0
+                    ? 'Hari ini!'
+                    : (item.diffDays === 1 ? 'Besok!' : `${item.diffDays} hari lagi`);
+                const tglLabel = item.nextBday.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+                return `<div class="spotlight-item"><strong>${escapeHtml(item.name)}</strong> (${escapeHtml(item.role)}) &bull; ${tglLabel} &mdash; <span style="color:var(--accent);font-weight:700;">${whenLabel}</span></div>`;
+            }).join('');
+        }
+
+        function renderFamilyShoutouts() {
+            const box = document.getElementById('familyShoutoutsList');
+            if (!box) return;
+            if (!familyShoutouts.length) loadLocalShoutouts();
+            if (!familyShoutouts.length) {
+                box.innerHTML = `<div class="spotlight-item">Belum ada ucapan singkat. Tulis kabar baik atau sapaan hangat untuk keluarga di bawah!</div>`;
+                return;
+            }
+            box.innerHTML = familyShoutouts.slice(0, 4).map(s => `
+                <div class="spotlight-item">
+                    <strong>${escapeHtml(s.author)}:</strong> ${escapeHtml(s.text)}
+                    <div style="font-size:0.65rem;color:var(--text-secondary);margin-top:0.1rem;">${escapeHtml(formatDateTimeIndo(s.createdAt))}</div>
+                </div>
+            `).join('');
+        }
+
+        function handleAddShoutout(e) {
+            e.preventDefault();
+            const inp = document.getElementById('shoutoutInput');
+            const text = inp ? inp.value.trim() : '';
+            if (!text) return;
+            const author = currentUser ? currentUser.name : 'Anggota Keluarga';
+            familyShoutouts.unshift({
+                id: Date.now(),
+                author,
+                text,
+                createdAt: new Date().toISOString()
+            });
+            familyShoutouts = familyShoutouts.slice(0, 30);
+            localStorage.setItem('yf_family_shoutouts', JSON.stringify(familyShoutouts));
+            inp.value = '';
+            renderFamilyShoutouts();
+            playKlingSound();
+        }
+
+        function handleScheduleSearch(val) {
+            scheduleSearchQuery = String(val || '').trim().toLowerCase();
+            renderSchedules();
+        }
+
+        function setScheduleJoinedFilter(onlyJoined) {
+            scheduleJoinedOnly = Boolean(onlyJoined);
+            const bAll = document.getElementById('btnSchedFilterAll');
+            const bJoined = document.getElementById('btnSchedFilterJoined');
+            if (bAll) bAll.classList.toggle('active', !scheduleJoinedOnly);
+            if (bJoined) bJoined.classList.toggle('active', scheduleJoinedOnly);
+            renderSchedules();
+        }
+
         init();
     </script>
 
@@ -5134,5 +5858,16 @@
     </div>
 
     <div class="yf-toast-container" id="yfToastContainer" aria-live="polite"></div>
+
+    <!-- MODAL LIGHTBOX FOTO GALERI -->
+    <div class="modal-overlay" id="photoLightboxModal" onclick="closePhotoLightbox()">
+        <div class="modal-box lightbox-box" onclick="event.stopPropagation()">
+            <button type="button" class="modal-close" onclick="closePhotoLightbox()">&times;</button>
+            <h3 id="lightboxTitle" style="color:var(--accent);margin-bottom:0.25rem;padding-right:2rem;"></h3>
+            <p id="lightboxMeta" style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:0.75rem;"></p>
+            <img id="lightboxImg" src="" alt="" class="lightbox-img">
+            <div id="lightboxReactions" class="reaction-bar"></div>
+        </div>
+    </div>
 </body>
 </html>
