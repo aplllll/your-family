@@ -5606,5 +5606,19 @@
         loadShoutouts();
         updateVibeCounts();
     </script>
+<!-- Supabase standalone loader -->
+    <script type="module">
+        try {
+            const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+            const supabaseUrl = 'https://eqmnjxpahtoujiwmqdar.supabase.co';
+            const supabaseAnonKey = 'sb_publishable_RGbh4Nj4DMOkN_jgQIdzGg_wdLwfuD9';
+            const client = createClient(supabaseUrl, supabaseAnonKey);
+            window.resolveFamilyBackend?.(client);
+        } catch (error) {
+            window.familyBackendInitError = error;
+            window.resolveFamilyBackend?.(null);
+            console.error('Gagal memuat Supabase client:', error);
+        }
+    </script>
 </body>
 </html>
