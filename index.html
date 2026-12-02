@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Family | By Finn Deguchi</title>
+    <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -3507,6 +3508,14 @@
         let activeFamilyName = 'Belum Dipilih';
         let activeCategoryId = 'Semua';
         let activeRealtimeChannel = null;
+<<<<<<< HEAD
+=======
+
+        function renderGallery() {
+            const container = document.getElementById('galleryContainer');
+            if (!container) return;
+        }
+>>>>>>> ad7825d (Update konfigurasi Supabase dan perbaikan renderGallery)
 
         const openReplyBoxes = new Set();
         const PRESET_ROLES = ["Diriku Sendiri", "Ayah", "Ibu", "Anak", "Kakek", "Nenek", "Tante", "Bibi"];
@@ -5509,8 +5518,13 @@
             renderSchedules();
         }
 
+<<<<<<< HEAD
         const _origRenderGallery = renderGallery;
         renderGallery = function() {
+=======
+        const _origRenderGallery = typeof renderGallery === 'function' ? renderGallery : null;
+        window.renderGallery = renderGallery = function() {
+>>>>>>> ad7825d (Update konfigurasi Supabase dan perbaikan renderGallery)
             const container = document.getElementById('galleryContainer');
             const infoEl = document.getElementById('galleryPageInfo');
             const pagEl = document.getElementById('galleryPagination');
